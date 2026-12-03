@@ -3,15 +3,15 @@
 `@archon/provider-contract` is not published to npm. This directory is a copy of
 `packages/provider-contract` from [coleam00/Archon](https://github.com/coleam00/Archon):
 
-- Tag: `v0.14.0`
-- Commit: `8def159a6b2c23e832a5283b4131cfffd9af9344`
-- Provider plugin protocol: `3` (`PROVIDER_PLUGIN_PROTOCOL` in `src/plugin/wire.ts`)
+- Tag: `v0.18.0`
+- Commit: `92f03ef6db1817fd582d862fd78bbd1dafaacc3d`
+- Provider plugin protocol: `4` (`PROVIDER_PLUGIN_PROTOCOL` in `src/plugin/wire.ts`)
 - License: MIT (see `LICENSE` in this directory)
 
 Changes from upstream, nothing else:
 
 - Removed the upstream tests (`*.test.ts`), `src/scripts/`, `src/fixtures/`,
-  `src/plugin/fixtures/acp.ts`, `src/plugin/fixtures/provider.ts`, the protocol-3 baseline
+  `src/plugin/fixtures/acp.ts`, `src/plugin/fixtures/provider.ts`, the protocol-4 baseline
   snapshot, `bunfig.toml` and `tsconfig.json` (they depend on the Archon monorepo).
 - `package.json` reduced to the exports and the runtime dependency (`zod`).
 

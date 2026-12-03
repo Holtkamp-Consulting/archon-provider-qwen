@@ -5,6 +5,6 @@
   "description": "Run Archon agent sessions through the Qwen Code CLI (for example against a local LM Studio model).",
   "executable": "archon-provider-qwen",
   "compatibility": {
-    "archon": ">=0.14.0"
+    "archon": ">=0.18.0"
   }
 }

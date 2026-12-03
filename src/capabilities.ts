@@ -20,8 +20,9 @@ export const capabilities: ProviderCapabilities = {
   toolRestrictions: true,
   knownToolNames: QWEN_KNOWN_TOOL_NAMES,
   // `--json-schema` asks for a validated `structured_output` tool call, but decoding is not
-  // grammar-constrained; Archon validates and re-asks.
+  // grammar-constrained; Archon validates and re-asks in a fresh session.
   structuredOutput: 'best-effort',
+  structuredOutputCorrection: 'fresh-session',
   requiresAllPropertiesRequired: false,
   envInjection: true,
   costControl: false,

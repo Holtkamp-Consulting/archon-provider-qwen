@@ -5,7 +5,7 @@ sessions through the [Qwen Code](https://github.com/QwenLM/qwen-code) CLI (`qwen
 Qwen Code at a local OpenAI-compatible server such as LM Studio and your Archon workflows
 run on a local model.
 
-Provider id: `qwen`. Requires Archon `>= 0.14.0` (provider plugin protocol 3).
+Provider id: `qwen`. Requires Archon `>= 0.18.0` (provider plugin protocol 4). Archon 0.14 (protocol 3) needs plugin v0.1.0-rc.1.
 
 ## Install
 
@@ -31,7 +31,7 @@ Provider id: `qwen`. Requires Archon `>= 0.14.0` (provider plugin protocol 3).
    ```sh
    archon plugin add Holtkamp-Consulting/archon-provider-qwen
    # or pin a release
-   archon plugin add Holtkamp-Consulting/archon-provider-qwen@v0.1.0
+   archon plugin add Holtkamp-Consulting/archon-provider-qwen@v0.2.0
    ```
 
    Restart a running `archon serve` afterwards. The plugin finds `qwen` on `PATH`; set
@@ -101,7 +101,7 @@ stream without a result or `settled`.
 | --- | --- | --- |
 | `sessionResume` | yes | `--resume <id>`; the result carries Qwen Code's session id. A resume of a session that has no transcript is reported with `sessionNotFound`. |
 | `toolRestrictions` | yes | `allowed_tools` → `--core-tools` plus `--exclude-tools` for every other known tool (Qwen Code keeps `agent`, `skill`, `tool_call`, … enabled otherwise); `denied_tools` → `--exclude-tools`. The tool list Qwen Code reports at startup is checked; a mismatch fails the turn as `misconfigured` before the model is called. Use Qwen Code tool names (`read_file`, `edit`, `write_file`, `run_shell_command`, `grep_search`, `glob`, …), not Claude names. |
-| `structuredOutput` | `best-effort` | `--json-schema` makes Qwen Code offer a `structured_output` tool and validate its arguments, but decoding is not grammar-constrained. If the model answers in text instead, the plugin parses a JSON object out of the reply. Archon validates and re-asks up to 3 times. |
+| `structuredOutput` | `best-effort` | `--json-schema` makes Qwen Code offer a `structured_output` tool and validate its arguments, but decoding is not grammar-constrained. If the model answers in text instead, the plugin parses a JSON object out of the reply. Archon validates and, with `structuredOutputCorrection: fresh-session`, re-asks up to 3 times in a throwaway session. |
 | `envInjection` | yes | Archon's per-request environment reaches `qwen`. |
 | token / stop reason / turn count / resolved model reporting | yes | From Qwen Code's `result` and `system/init` events. |
 | `backgroundWork` | `unobserved` | Qwen Code can start background shells and sub-agents that stream-json does not report. |
@@ -146,7 +146,7 @@ bun run type-check
 bash scripts/build.sh   # dist/archon-provider-qwen-<os>-<arch>
 ```
 
-`vendor/provider-contract` is a copy of `@archon/provider-contract` from Archon v0.14.0
+`vendor/provider-contract` is a copy of `@archon/provider-contract` from Archon v0.18.0
 (see `vendor/provider-contract/VENDORED.md`); it is not published to npm.
 
 Releases: bump `version` in `package.json`, then push a tag `v<version>` (or

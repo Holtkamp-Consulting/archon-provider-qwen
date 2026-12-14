@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 import {
   buildProviderSubprocessEnv,
   sessionPreview,
+  systemPromptText,
   type IAgentProvider,
   type MessageChunk,
   type ProviderCapabilities,
@@ -21,13 +22,10 @@ import { findTranscript, lastApiError } from './transcript';
 /** Allowed clock skew between this process and Qwen Code's telemetry timestamps. */
 const TELEMETRY_SKEW_MS = 5_000;
 
-function systemPromptText(value: SendQueryOptions['systemPrompt'] | unknown): string | undefined {
-  if (typeof value === 'string') return value.length > 0 ? value : undefined;
-  if (Array.isArray(value)) {
-    const joined = value.filter((part): part is string => typeof part === 'string').join('\n\n');
-    return joined.length > 0 ? joined : undefined;
-  }
-  return undefined;
+function requestSystemPrompt(options: SendQueryOptions | undefined): string | undefined {
+  if (options?.systemPrompt === undefined) return undefined;
+  const text = systemPromptText(options.systemPrompt);
+  return text.length > 0 ? text : undefined;
 }
 
 export function configuredModel(options: SendQueryOptions | undefined): string | undefined {
@@ -69,8 +67,7 @@ export function buildArgs(
   }
   const model = configuredModel(options);
   if (model !== undefined) args.push('--model', model);
-  const systemPrompt =
-    systemPromptText(options?.systemPrompt) ?? systemPromptText(options?.nodeConfig?.systemPrompt);
+  const systemPrompt = requestSystemPrompt(options);
   if (systemPrompt !== undefined) args.push('--system-prompt', systemPrompt);
   else if (options?.appendSystemPrompt) args.push('--append-system-prompt', options.appendSystemPrompt);
   if (options?.outputFormat?.type === 'json_schema')

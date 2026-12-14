@@ -5,7 +5,7 @@ sessions through the [Qwen Code](https://github.com/QwenLM/qwen-code) CLI (`qwen
 Qwen Code at a local OpenAI-compatible server such as LM Studio and your Archon workflows
 run on a local model.
 
-Provider id: `qwen`. Requires Archon `>= 0.18.0` (provider plugin protocol 4). Archon 0.14 (protocol 3) needs plugin v0.1.0-rc.1.
+Provider id: `qwen`. Requires Archon `>= 0.19.0` (provider plugin protocol 6). Archon 0.18 (protocol 4) needs plugin v0.2.0; Archon 0.14 (protocol 3) needs plugin v0.1.0-rc.1.
 
 ## Install
 
@@ -31,7 +31,7 @@ Provider id: `qwen`. Requires Archon `>= 0.18.0` (provider plugin protocol 4). A
    ```sh
    archon plugin add Holtkamp-Consulting/archon-provider-qwen
    # or pin a release
-   archon plugin add Holtkamp-Consulting/archon-provider-qwen@v0.2.0
+   archon plugin add Holtkamp-Consulting/archon-provider-qwen@v0.3.0
    ```
 
    Restart a running `archon serve` afterwards. The plugin finds `qwen` on `PATH`; set
@@ -146,7 +146,7 @@ bun run type-check
 bash scripts/build.sh   # dist/archon-provider-qwen-<os>-<arch>
 ```
 
-`vendor/provider-contract` is a copy of `@archon/provider-contract` from Archon v0.18.0
+`vendor/provider-contract` is a copy of `@archon/provider-contract` from Archon v0.19.0
 (see `vendor/provider-contract/VENDORED.md`); it is not published to npm.
 
 Releases: bump `version` in `package.json`, then push a tag `v<version>` (or
